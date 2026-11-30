@@ -11,9 +11,9 @@ window.IGOTOHIM_CONFIG = {
     zoom: 'https://us02web.zoom.us/j/8018479115?pwd=eDBSMUF2NDRJQVBGNUxqTmJIU2Jodz09'
   },
   // Featured sermon shown on the Home page (YouTube video ID from the watch?v= link).
-  featuredVideoId: 'ES_DaoqgOH0',
+  featuredVideoId: 'wNwwKxpjJCc',
   // Optional: start time in seconds.
-  featuredVideoStart: 11,
+  featuredVideoStart: 0,
   youtubeChannelId: '',
   // Optional: add a Google YouTube Data API v3 key for titled recent-video cards.
   youtubeApiKey: '',
