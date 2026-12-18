@@ -22,19 +22,11 @@
     function go(n){if(slides.length<2)return;slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on')}
     function start(){if(reduce||slides.length<2)return;stop();timer=setInterval(function(){go(i+1)},5000)}
     function stop(){if(timer)clearInterval(timer);timer=null}
-    /* background music: soft instrumental "Amazing Grace" */
-    var au=null,fadeT=null,mb=document.createElement('button');
-    mb.type='button';mb.className='wm-music';mb.setAttribute('aria-pressed','false');
-    function mLabel(on){mb.setAttribute('aria-pressed',on?'true':'false');mb.setAttribute('aria-label',on?'Pause music':'Play music');mb.innerHTML=(on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>')+'<span>'+(on?'Pause':'Play music')+'</span>';mb.classList.toggle('on',on)}
-    mLabel(false);m.querySelector('.wm-box').appendChild(mb);
-    function fadeTo(v,cb){clearInterval(fadeT);fadeT=setInterval(function(){var d=v-au.volume;if(Math.abs(d)<.03){au.volume=v;clearInterval(fadeT);if(cb)cb()}else au.volume+=d>0?.03:-.03},60)}
-    function playM(){if(!au){au=new Audio('assets/audio/amazing-grace.mp3');au.loop=true;au.volume=0}var p=au.play();mLabel(true);fadeTo(.45);if(p&&p.catch)p.catch(function(){mLabel(false)})}
-    function pauseM(){mLabel(false);if(au)fadeTo(0,function(){au.pause()})}
-    var userStopped=false;
-    mb.addEventListener('click',function(e){e.stopPropagation();if(mb.classList.contains('on')){userStopped=true;pauseM()}else{userStopped=false;playM()}});
-    m.querySelector('.wm-box').addEventListener('pointerdown',function(e){if(!userStopped&&!mb.classList.contains('on')&&!e.target.closest('.wm-close,.wm-music'))playM()});
-    function open(){last=document.activeElement;m.hidden=false;requestAnimationFrame(function(){m.classList.add('show')});document.body.style.overflow='hidden';m.querySelector('.wm-close').focus();start();mark();playM()}
-    function close(){stop();pauseM();m.classList.remove('show');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last&&last.focus)last.focus()}
+    /* Apple Music player (loaded only when the modal opens) */
+    var am=m.querySelector('.wm-music-embed iframe');
+    function stopM(){if(am&&am.src){am.dataset.src=am.dataset.src||am.src;am.removeAttribute('src')}}
+    function open(){last=document.activeElement;m.hidden=false;requestAnimationFrame(function(){m.classList.add('show')});document.body.style.overflow='hidden';m.querySelector('.wm-close').focus();start();mark();if(am&&am.dataset.src&&!am.src)am.src=am.dataset.src}
+    function close(){stop();stopM();m.classList.remove('show');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last&&last.focus)last.focus()}
     m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
     m.querySelectorAll('.wm-actions a').forEach(function(a){a.addEventListener('click',function(){mark()})});
     dots.forEach(function(d,k){d.onclick=function(){go(k);start()}});
