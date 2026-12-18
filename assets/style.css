@@ -287,3 +287,5 @@
 .merch-note{font-size:13.5px!important;color:#c9bfb8!important;margin:0}.merch-note b{color:#fff}
 @media(max-width:900px){.merch-grid{grid-template-columns:1fr;gap:36px}.merch-photos{height:520px;max-width:560px;width:100%;margin:0 auto}}
 @media(max-width:620px){.merch-photos{height:420px}.mp1{height:300px}.mp2{height:250px}.mp3{height:210px}.offers{grid-template-columns:1fr}.price{font-size:40px}}
+
+.wm-music{position:absolute;top:10px;left:10px;z-index:3;height:40px;padding:0 14px 0 12px;border-radius:99px;border:0;background:#000a;color:#fff;font:600 13px/1 inherit;display:flex;align-items:center;gap:7px;cursor:pointer}.wm-music:hover{background:var(--orange)}.wm-music svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.wm-music.on svg{stroke-width:3}.wm-music.on span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.wm-music.on{padding:0;width:40px;justify-content:center}
