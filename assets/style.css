@@ -301,3 +301,4 @@
 @media(max-width:520px){.tt-grid{grid-auto-rows:140px;gap:10px}.tt-grid figcaption{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.tt-grid img{transition:none}}
 .tt-wide{grid-column:span 2;grid-row:span 1}.tt-grid .tt-wide{height:auto}.tt-toys2 img{object-position:center 45%}.tt-head .scripture-q{border-left:0;padding-left:0}
+.tt-deliver img{object-position:center 22%}
