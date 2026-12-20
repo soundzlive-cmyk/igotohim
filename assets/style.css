@@ -302,3 +302,4 @@
 @media(prefers-reduced-motion:reduce){.tt-grid img{transition:none}}
 .tt-wide{grid-column:span 2;grid-row:span 1}.tt-grid .tt-wide{height:auto}.tt-toys2 img{object-position:center 45%}.tt-head .scripture-q{border-left:0;padding-left:0}
 .tt-deliver img{object-position:center 22%}
+.tt-grid .tt-wide{grid-row:span 2}.tt-deliver img{object-position:center 55%}
