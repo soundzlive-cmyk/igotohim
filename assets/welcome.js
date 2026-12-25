@@ -13,6 +13,7 @@
     var pick=all.filter(function(s){return (' '+s.dataset.days+' ').indexOf(' '+today+' ')>-1});
     pick=pick.concat(all.filter(function(s){return s.dataset.days==='all'}));
     if(!pick.length)pick=all.filter(function(s){return /sat/.test(s.dataset.days)});
+    pick=pick.filter(function(s){return s.hasAttribute('data-first')}).concat(pick.filter(function(s){return !s.hasAttribute('data-first')}));
     all.forEach(function(s){if(pick.indexOf(s)<0)s.remove()});
     var ratio=0;pick.forEach(function(s,k){s.src=s.dataset.src;if(k===0)s.classList.add('on');ratio=Math.max(ratio,(+s.getAttribute('height'))/(+s.getAttribute('width')))});
     var box=m.querySelector('.wm-slides');if(ratio)box.style.aspectRatio=(1/ratio).toFixed(4);
