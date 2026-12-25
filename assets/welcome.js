@@ -23,11 +23,8 @@
     function go(n){if(slides.length<2)return;slides[i].classList.remove('on');dots[i].classList.remove('on');i=(n+slides.length)%slides.length;slides[i].classList.add('on');dots[i].classList.add('on')}
     function start(){if(reduce||slides.length<2)return;stop();timer=setInterval(function(){go(i+1)},5000)}
     function stop(){if(timer)clearInterval(timer);timer=null}
-    /* Apple Music player (loaded only when the modal opens) */
-    var am=m.querySelector('.wm-music-embed iframe');
-    function stopM(){if(am&&am.src){am.dataset.src=am.dataset.src||am.src;am.removeAttribute('src')}}
-    function open(){last=document.activeElement;m.hidden=false;requestAnimationFrame(function(){m.classList.add('show')});document.body.style.overflow='hidden';m.querySelector('.wm-close').focus();start();mark();if(am&&am.dataset.src&&!am.src)am.src=am.dataset.src}
-    function close(){stop();stopM();m.classList.remove('show');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last&&last.focus)last.focus()}
+    function open(){last=document.activeElement;m.hidden=false;requestAnimationFrame(function(){m.classList.add('show')});document.body.style.overflow='hidden';m.querySelector('.wm-close').focus();start();mark()}
+    function close(){stop();m.classList.remove('show');document.body.style.overflow='';setTimeout(function(){m.hidden=true},250);if(last&&last.focus)last.focus()}
     m.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',close)});
     m.querySelectorAll('.wm-actions a').forEach(function(a){a.addEventListener('click',function(){mark()})});
     dots.forEach(function(d,k){d.onclick=function(){go(k);start()}});
